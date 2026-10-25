@@ -27,56 +27,79 @@ def get_y(m, b, x):
 
 
 # Uncomment each print() statement to check your work. Each of the following should print True
-print(get_y(1, 0, 7) == 7)
-print(get_y(5, 10, 3) == 25)
+# print(get_y(1, 0, 7) == 7)
+# print(get_y(5, 10, 3) == 25)
 
 
 # Tasks 2 and 3
 # Write your calculate_error() function here
+def calculate_error(m, b, point):
+    # A point stores its x-value first and its y-value second.
+    x_point = point[0]
+    y_point = point[1]
+
+    # Find the line's y-value at the same x-position as the point.
+    y_line = get_y(m, b, x_point)
+    distance = y_line - y_point
+
+    # Return the vertical distance as a nonnegative number.
+    return abs(distance)
 
 
 # Task 4
 # Uncomment each print() statement and check the output against the expected result
 
 # this is a line that looks like y = x, so (3, 3) should lie on it. thus, error should be 0:
-#print(calculate_error(1, 0, (3, 3)))
+# print(calculate_error(1, 0, (3, 3)))
 
-# the point (3, 4) should be 1 unit away from the line y = x:
-#print(calculate_error(1, 0, (3, 4)))
+# # the point (3, 4) should be 1 unit away from the line y = x:
+# print(calculate_error(1, 0, (3, 4)))
 
-# the point (3, 3) should be 1 unit away from the line y = x - 1:
-#print(calculate_error(1, -1, (3, 3)))
+# # the point (3, 3) should be 1 unit away from the line y = x - 1:
+# print(calculate_error(1, -1, (3, 3)))
 
-# the point (3, 3) should be 5 units away from the line y = -x + 1:
-#print(calculate_error(-1, 1, (3, 3)))
+# # the point (3, 3) should be 5 units away from the line y = -x + 1:
+# print(calculate_error(-1, 1, (3, 3)))
 
 
 # Task 5
 # Write your calculate_all_error() function here
+def calculate_all_error(m, b, points):
+    # Start at zero because no point errors have been added yet.
+    total_error = 0
 
+    # Calculate each point's error and add it to the running total.
+    for point in points:
+        total_error += calculate_error(m, b, point)
 
+    # Return only after every point has been included.
+    return total_error
 
 # Task 6
 # Uncomment each print() statement and check the output against the expected result
 datapoints = [(1, 1), (3, 3), (5, 5), (-1, -1)]
 
 # every point in this dataset lies upon y=x, so the total error should be zero:
-#print(calculate_all_error(1, 0, datapoints))
+print(calculate_all_error(1, 0, datapoints))
 
 # every point in this dataset is 1 unit away from y = x + 1, so the total error should be 4:
-#print(calculate_all_error(1, 1, datapoints))
+print(calculate_all_error(1, 1, datapoints))
 
 # every point in this dataset is 1 unit away from y = x - 1, so the total error should be 4:
-#print(calculate_all_error(1, -1, datapoints))
+print(calculate_all_error(1, -1, datapoints))
 
 # the points in this dataset are 1, 5, 9, and 3 units away from y = -x + 1, respectively, so total error should be
 # 1 + 5 + 9 + 3 = 18
-#print(calculate_all_error(-1, 1, datapoints))
+print(calculate_all_error(-1, 1, datapoints))
 
 
 # Tasks 8 and 9
-possible_ms = ['''your list comprehension here''']
-possible_bs = ['''your list comprehension here''']
+# range stops before 101, so it includes every integer from -100 to 100.
+# Dividing each integer by 10 gives slopes from -10 to 10 in steps of 0.1.
+possible_ms = [m / 10 for m in range(-100, 101)]
+# Include integers from -200 through 200, then divide by 10 to get
+# intercepts from -20 to 20 in steps of 0.1.
+possible_bs = [b / 10 for b in range(-200, 201)]
 
 
 # Task 10
@@ -84,15 +107,16 @@ datapoints = [(1, 2), (2, 0), (3, 4), (4, 4), (5, 3)]
 
 
 # Tasks 11 and 12
+# Start at infinity so the first calculated error will be smaller.
+smallest_error = float("inf")
+
+# These starting values will hold the slope and intercept of the best line.
+best_m = 0
+best_b = 0
 
 
 
 # Task 13
-
-
-
-
-
 
 
 
