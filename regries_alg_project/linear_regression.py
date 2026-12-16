@@ -114,9 +114,24 @@ smallest_error = float("inf")
 best_m = 0
 best_b = 0
 
+# Try every intercept for each slope so every possible pair is checked.
+for m in possible_ms:
+    for b in possible_bs:
+        # Measure the total error for this line against all the datapoints.
+        error = calculate_all_error(m, b, datapoints)
+
+        # Save this line only if its error is smaller than the best so far.
+        if error < smallest_error:
+            best_m = m
+            best_b = b
+            smallest_error = error
 
 
 # Task 13
+# Print the final results once, after both loops have finished.
+print(best_m)
+print(best_b)
+print(smallest_error)
 
-
-
+# Use the best-fitting line to predict the bounce height for a 6 cm ball.
+print(get_y(0.4, 1.6, 6))
